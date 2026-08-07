@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Holographic film proof
+   The one place in this app that uses raw color. The spectrum here is
+   simulated diffraction, not brand color, so it is not a token and it never
+   appears outside this stage. Screen proof only: nothing here is exported.
+   ========================================================================== */
+
+.br-holo-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  padding: var(--hb-s5);
+  overflow: hidden;
+  background: var(--hb-void);
+  touch-action: none;
+  cursor: grab;
+}
+
+.br-holo-stage:active {
+  cursor: grabbing;
+}
+
+.br-holo-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform, filter;
+  --holo-strength: 0.85;
+  --holo-angle: 115deg;
+  --holo-px: 50%;
+  --holo-py: 50%;
+  --holo-hue: 0deg;
+  --holo-glare-x: 50%;
+  --holo-glare-y: 50%;
+  --holo-bump: 1;
+  --holo-contrast: 1;
+  filter: drop-shadow(0 24px 42px rgba(0, 0, 0, 0.55));
+}
+
+.br-holo-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+  backface-visibility: hidden;
+  filter: brightness(var(--holo-bump)) contrast(var(--holo-contrast));
+}
+
+.br-holo-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  -webkit-mask-image: var(--holo-mask);
+  mask-image: var(--holo-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  opacity: calc(var(--layer-base, 0.8) * var(--holo-strength));
+}
+
+.br-holo-spectrum {
+  --layer-base: 0.9;
+  background: repeating-linear-gradient(
+    var(--holo-angle),
+    hsl(355 95% 62%) 0%,
+    hsl(45 100% 60%) 7%,
+    hsl(140 85% 55%) 14%,
+    hsl(185 95% 58%) 21%,
+    hsl(225 95% 64%) 28%,
+    hsl(285 90% 64%) 35%,
+    hsl(330 95% 62%) 42%,
+    hsl(355 95% 62%) 50%
+  );
+  background-size: 280% 280%;
+  background-position: var(--holo-px) var(--holo-py);
+  mix-blend-mode: color-dodge;
+  filter: hue-rotate(var(--holo-hue)) saturate(1.25);
+}
+
+.br-holo-bands {
+  --layer-base: 0.55;
+  background: repeating-linear-gradient(
+    calc(var(--holo-angle) + 86deg),
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 2.5%,
+    rgba(255, 255, 255, 0) 5%,
+    rgba(0, 0, 0, 0.22) 7.5%,
+    rgba(255, 255, 255, 0) 10%
+  );
+  background-size: 220% 220%;
+  background-position: var(--holo-py) var(--holo-px);
+  mix-blend-mode: soft-light;
+}
+
+.br-holo-glare {
+  --layer-base: 0.7;
+  background: radial-gradient(
+    circle at var(--holo-glare-x) var(--holo-glare-y),
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.12) 24%,
+    transparent 52%
+  );
+  mix-blend-mode: screen;
+}
+
+.br-holo-grain {
+  --layer-base: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 170px 170px;
+  mix-blend-mode: color-dodge;
+}
+
+/* Finish variants. */
+.br-holo-card.is-linear .br-holo-spectrum {
+  background-size: 560% 100%;
+}
+
+.br-holo-card.is-linear .br-holo-bands {
+  --layer-base: 0.85;
+}
+
+.br-holo-card.is-scatter .br-holo-spectrum {
+  --layer-base: 0.55;
+}
+
+.br-holo-card.is-scatter .br-holo-grain {
+  --layer-base: 0.6;
+  mix-blend-mode: screen;
+  background-size: 115px 115px;
+}
+
+.br-holo-card.is-scatter .br-holo-bands {
+  --layer-base: 0.3;
+}
+
+.br-holo-tip {
+  position: absolute;
+  bottom: var(--hb-s3);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  pointer-events: none;
+  font-family: var(--hb-utility);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--hb-lit-dim);
+  background: var(--hb-ink);
+  border: 1px solid var(--hb-lit-dim);
+  padding: var(--hb-s1) var(--hb-s2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .br-holo-card {
+    transition: none;
+  }
+}

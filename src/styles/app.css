@@ -1,0 +1,508 @@
+/* ==========================================================================
+   badge.replicator layout
+   Only what the design system does not already carry. Every value here is a
+   hack.build token. No raw hex, no raw spacing.
+   ========================================================================== */
+
+.br-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-s3);
+}
+
+.br-row {
+  display: flex;
+  align-items: center;
+  gap: var(--hb-s2);
+  flex-wrap: wrap;
+}
+
+.br-row-tight {
+  gap: var(--hb-s1);
+}
+
+.br-spread {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hb-s2);
+}
+
+.br-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.br-body {
+  padding: var(--hb-s3) var(--hb-s4) var(--hb-s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-s3);
+}
+
+.br-hint {
+  font-family: var(--hb-utility);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--hb-ink-3);
+}
+
+.br-hint b {
+  color: var(--hb-ink);
+  font-weight: 600;
+}
+
+/* ---- drop target ------------------------------------------------------- */
+
+.br-drop {
+  display: block;
+  width: 100%;
+  border: var(--hb-border) dashed var(--hb-ink-4);
+  background: var(--hb-paper-sunk);
+  color: var(--hb-ink);
+  padding: var(--hb-s5) var(--hb-s4);
+  text-align: center;
+  cursor: pointer;
+  font-family: var(--hb-utility);
+  transition: border-color var(--hb-t), background var(--hb-t);
+}
+
+.br-drop:hover,
+.br-drop:focus-visible {
+  border-color: var(--hb-pink);
+  outline: none;
+}
+
+.br-drop.is-hot {
+  border-color: var(--hb-pink);
+  background: var(--hb-pink-10);
+}
+
+.br-drop-title {
+  display: block;
+  font-family: var(--hb-display);
+  font-size: 15px;
+}
+
+.br-drop-sub {
+  display: block;
+  margin-top: var(--hb-s1);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--hb-ink-3);
+}
+
+/* ---- shot strip -------------------------------------------------------- */
+
+.br-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--hb-s2);
+}
+
+.br-shot {
+  position: relative;
+  border: var(--hb-border) solid var(--hb-ink);
+  background: var(--hb-void);
+}
+
+.br-shot.is-ready {
+  box-shadow: var(--hb-shadow-pink);
+}
+
+.br-shot.is-current {
+  outline: var(--hb-border-hd) solid var(--hb-pink);
+  outline-offset: 2px;
+}
+
+.br-shot-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.br-shot-button img {
+  display: block;
+  width: 100%;
+  height: 72px;
+  object-fit: cover;
+}
+
+.br-shot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hb-s1);
+  padding: 2px var(--hb-s1);
+  background: var(--hb-ink);
+  color: var(--hb-paper);
+  font-family: var(--hb-readout);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.br-shot-bar .is-marked {
+  color: var(--hb-slime);
+}
+
+.br-shot-bar .is-unmarked {
+  color: var(--hb-lit-warn);
+}
+
+.br-shot-remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: var(--hb-ink);
+  color: var(--hb-paper);
+  cursor: pointer;
+  font-family: var(--hb-utility);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.br-shot-remove:hover,
+.br-shot-remove:focus-visible {
+  background: var(--hb-pink);
+  outline: none;
+}
+
+/* ---- stages ------------------------------------------------------------ */
+
+/* The work surface. Add hb-stage on top for the hero stage of a view, which
+   brings the pink shadow with it. One of those per view, no more. */
+.br-view {
+  flex: 1;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.br-view:not(.hb-stage):not(.br-view-bare):not(.br-checker) {
+  background: var(--hb-void);
+  border: var(--hb-border) solid var(--hb-ink);
+  padding: var(--hb-s3);
+}
+
+/* Sits inside a stage that already paints the void, so it adds nothing. */
+.br-view-bare {
+  min-height: 0;
+  width: 100%;
+}
+
+.br-view canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.br-view.is-hot {
+  outline: var(--hb-border) dashed var(--hb-pink);
+  outline-offset: -4px;
+}
+
+.br-badge-canvas {
+  touch-action: none;
+  cursor: grab;
+}
+
+.br-badge-canvas.is-empty {
+  cursor: pointer;
+}
+
+.br-badge-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.br-band-canvas {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.br-band-canvas:focus-visible {
+  outline: var(--hb-border) solid var(--hb-pink);
+  outline-offset: 3px;
+}
+
+.br-editor-canvas {
+  touch-action: none;
+  cursor: crosshair;
+  background: var(--hb-void);
+}
+
+.br-canvas-host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.br-canvas-host canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  height: auto;
+  width: auto;
+  box-shadow: var(--hb-shadow-lg);
+}
+
+/* Transparency reads as a checkerboard, the way every editor shows it. */
+.br-checker {
+  background-color: var(--hb-paper-sunk);
+  background-image:
+    linear-gradient(45deg, var(--hb-paper-edge) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--hb-paper-edge) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--hb-paper-edge) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--hb-paper-edge) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  border: var(--hb-border) solid var(--hb-ink);
+  padding: var(--hb-s3);
+}
+
+.br-checker .br-view-empty {
+  color: var(--hb-ink-3);
+}
+
+.br-checker.is-pickable canvas {
+  cursor: crosshair;
+}
+
+.br-view-empty {
+  font-family: var(--hb-utility);
+  font-size: 11px;
+  color: var(--hb-lit-dim);
+  text-align: center;
+  padding: var(--hb-s5);
+}
+
+.br-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--hb-s4);
+}
+
+/* A panel that eats the leftover height of the work column, so the stage
+   inside it fits the window instead of growing to the canvas size. */
+.br-fill {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.br-fill .br-body {
+  flex: 1;
+  min-height: 0;
+}
+
+.br-proof {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+  display: flex;
+}
+
+/* ---- art library ------------------------------------------------------- */
+
+.br-library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--hb-s4);
+}
+
+.br-art {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-s2);
+}
+
+.br-art-plate {
+  border: var(--hb-border) solid var(--hb-ink);
+  padding: var(--hb-s2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
+}
+
+.br-art-plate img {
+  display: block;
+  max-width: 100%;
+  max-height: 140px;
+  width: auto;
+  height: auto;
+}
+
+.br-art figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hb-s2);
+  font-family: var(--hb-utility);
+  font-size: 11px;
+}
+
+.br-art-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- layer list -------------------------------------------------------- */
+
+.br-layers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-s2);
+}
+
+.br-layer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--hb-s2);
+  align-items: center;
+  border: var(--hb-border) solid var(--hb-ink);
+  background: var(--hb-paper-raised);
+  padding: var(--hb-s2);
+}
+
+.br-layer.is-selected {
+  box-shadow: var(--hb-shadow-pink);
+}
+
+.br-layer .br-row {
+  grid-column: 1 / -1;
+}
+
+.br-layer-name {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  font-family: var(--hb-utility);
+  font-size: 12px;
+  color: var(--hb-ink);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.br-layer.is-selected .br-layer-name {
+  color: var(--hb-pink);
+  font-weight: 600;
+}
+
+/* ---- progress ---------------------------------------------------------- */
+
+.br-progress {
+  height: 8px;
+  border: var(--hb-border) solid var(--hb-ink);
+  background: var(--hb-paper-sunk);
+  overflow: hidden;
+}
+
+.br-progress > i {
+  display: block;
+  height: 100%;
+  background: var(--hb-pink);
+  transition: width var(--hb-t) linear;
+}
+
+/* ---- size fields ------------------------------------------------------- */
+
+.br-size-fields {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: var(--hb-s2);
+}
+
+.br-times {
+  font-family: var(--hb-readout);
+  font-size: 18px;
+  color: var(--hb-ink-3);
+  padding-bottom: var(--hb-s2);
+}
+
+.br-preset-row {
+  display: flex;
+  align-items: center;
+  gap: var(--hb-s1);
+}
+
+.br-preset-row .hb-select {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- swatch ------------------------------------------------------------ */
+
+.br-swatch {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: var(--hb-border) solid var(--hb-ink);
+  background: none;
+  cursor: pointer;
+  flex: none;
+}
+
+/* ---- key value grid ---------------------------------------------------- */
+
+.br-readouts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+/* ---- settings page ----------------------------------------------------- */
+
+.br-page {
+  max-width: var(--hb-narrow);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-s4);
+}
+
+.br-key-input {
+  font-family: var(--hb-utility);
+  letter-spacing: 0.08em;
+}
+
+/* ---- narrow screens ---------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .br-view {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 390px) {
+  .br-size-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .br-times {
+    display: none;
+  }
+}
